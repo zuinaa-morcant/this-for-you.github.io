@@ -1,0 +1,41 @@
+import turtle
+
+# Setup layar
+screen = turtle.Screen()
+screen.bgcolor("lightblue")
+screen.title("Selamat Ulang Tahun!")
+
+# Buat turtle untuk menggambar
+flower = turtle.Turtle()
+flower.speed(10)
+flower.color("red")
+
+# Fungsi untuk menggambar kelopak bunga
+def draw_petal():
+    flower.begin_fill()
+    flower.circle(50, 60)
+    flower.left(120)
+    flower.circle(50, 60)
+    flower.end_fill()
+    flower.left(60)
+
+# Gambar bunga (6 kelopak)
+for _ in range(6):
+    draw_petal()
+    flower.left(60)
+
+# Gambar batang
+flower.color("green")
+flower.right(90)
+flower.forward(100)
+
+# Tulis pesan
+flower.penup()
+flower.goto(0, -150)
+flower.pendown()
+flower.color("purple")
+flower.write("happy birthday!!", align="center", font=("Arial", 24, "bold"))
+
+# Selesai
+flower.hideturtle()
+turtle.done()
